@@ -25,14 +25,13 @@ screen.onkey(left_paddle.move_down, "s", )
 is_game_on = True
 while is_game_on:
     ball.moving_ball()
-    time.sleep(0.1)
+    time.sleep(ball.ball_speed)
     screen.update()
     # detect collision with wall
     if ball.ycor() > 280 or ball.ycor() < -280:
         ball.bounce_ball_y()
 
     #detect collision with paddle
-    # if ball.distance(left_paddle) < 10 or ball.distance(right_paddle) < 10:
     if ball.distance(right_paddle) < 50 and ball.xcor() > 320 or ball.distance(left_paddle) < 50 and ball.xcor() < -320:
         print("made contact")
         ball.bounce_ball_x()
