@@ -1,6 +1,7 @@
 from turtle import Screen
 from paddle import Paddle
 from ball import Ball
+from scoreboard import Scoreboard
 import time
 
 screen = Screen()
@@ -12,6 +13,7 @@ screen.tracer(0)
 right_paddle = Paddle(350, 0)
 left_paddle = Paddle(-350, 0)
 ball = Ball()
+scoreboard = Scoreboard()
 
 screen.listen()
 screen.onkey(right_paddle.move_up, "Up", )
@@ -35,13 +37,15 @@ while is_game_on:
         print("made contact")
         ball.bounce_ball_x()
     #detect if R player misses the ball
-    if ball.xcor() > 370:
+    if ball.xcor() > 380:
         print("R player misses the ball")
+        scoreboard.l_point()
         ball.reset_ball()
 
     #detect if L player misses the ball
-    if ball.xcor() < -370:
+    if ball.xcor() < -380:
         print("L player misses the ball")
+        scoreboard.r_point()
         ball.reset_ball()
 
 
