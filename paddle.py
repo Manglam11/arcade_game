@@ -1,7 +1,5 @@
 from turtle import Turtle
 
-# PADDLE_X_COR = 350
-
 class Paddle(Turtle):
     def __init__(self, paddle_x_cor, paddle_y_cor):
         super().__init__()
@@ -13,8 +11,6 @@ class Paddle(Turtle):
         self.shapesize(stretch_wid=5, stretch_len=1)
         self.penup()
         self.goto(paddle_x_cor, paddle_y_cor)
-
-        # paddle_y_cor = 350
 
     def move_up(self):
         y_cor = self.ycor()
