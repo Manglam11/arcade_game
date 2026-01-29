@@ -34,6 +34,16 @@ while is_game_on:
     if ball.distance(right_paddle) < 50 and ball.xcor() > 320 or ball.distance(left_paddle) < 50 and ball.xcor() < -320:
         print("made contact")
         ball.bounce_ball_x()
+    #detect if R player misses the ball
+    if ball.xcor() > 370:
+        print("R player misses the ball")
+        ball.reset_ball()
+
+    #detect if L player misses the ball
+    if ball.xcor() < -370:
+        print("L player misses the ball")
+        ball.reset_ball()
+
 
 
 

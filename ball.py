@@ -19,3 +19,7 @@ class Ball(Turtle):
         self.y_move *= -1
     def bounce_ball_x(self):
         self.x_move *= -1
+    def reset_ball(self):
+        self.home()
+        self.bounce_ball_x()
+        self.bounce_ball_y()
